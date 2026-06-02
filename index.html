@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORRTO · CRM-ERP · Прототип</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- Google Fonts (CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     APP SHELL
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────────────────────── -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">KORRTO</div>
+      <div class="logo-sub">CRM · ERP · Управление</div>
+    </div>
+
+    <div class="sidebar-section-label">Главное</div>
+    <div class="nav-item" data-nav="dashboard">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/>
+        <rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/>
+      </svg>
+      <span>Дашборд</span>
+      <span class="nav-badge">6</span>
+    </div>
+
+    <div class="sidebar-section-label">Продажи</div>
+    <div class="nav-item" data-nav="funnel">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2 2h12l-5 6v5l-2-1V8L2 2z"/>
+      </svg>
+      <span>Воронка продаж</span>
+      <span class="nav-badge">12</span>
+    </div>
+    <div class="nav-item" data-nav="deal" style="padding-left:34px;font-size:11.5px;opacity:0.7">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px">
+        <rect x="2" y="2" width="12" height="12" rx="1"/>
+        <path d="M5 6h6M5 9h4"/>
+      </svg>
+      <span>Карточка сделки</span>
+    </div>
+    <div class="nav-item" data-nav="clients">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="6" cy="5" r="2.5"/><path d="M1 13c0-3 2-4 5-4s5 1 5 4"/>
+        <circle cx="12" cy="5" r="2"/><path d="M14 13c0-2-1-3.5-3-3.5"/>
+      </svg>
+      <span>Клиенты</span>
+      <span class="nav-badge amber">10</span>
+    </div>
+
+    <div class="sidebar-section-label">Операции</div>
+    <div class="nav-item" data-nav="production">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="7" width="4" height="7" rx="0.5"/>
+        <rect x="6" y="4" width="4" height="10" rx="0.5"/>
+        <rect x="11" y="1" width="4" height="13" rx="0.5"/>
+      </svg>
+      <span>Производство</span>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" data-nav="finance">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="8" r="6.5"/>
+        <path d="M8 4.5v1M8 10.5v1M6 7a2 2 0 0 1 4 0c0 1-1 1.5-2 2s-2 1-2 2a2 2 0 0 0 4 0"/>
+      </svg>
+      <span>Финансы</span>
+      <span class="nav-badge">1</span>
+    </div>
+
+    <div class="sidebar-section-label">Маркетинг</div>
+    <div class="nav-item" data-nav="marketing">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2 8h3l2-5 3 10 2-5h2"/>
+      </svg>
+      <span>Маркетинг</span>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="user-avatar">АК</div>
+        <div class="user-info">
+          <div class="user-name">А. Корнеев</div>
+          <div class="user-role">Руководитель</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── TOPBAR ─────────────────────────────────────────────────────────── -->
+  <header id="topbar">
+    <div class="topbar-breadcrumb" id="topbar-title">Дашборд руководителя</div>
+
+    <div class="topbar-search">
+      <svg class="search-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="6.5" cy="6.5" r="5"/><path d="M12 12l2.5 2.5"/>
+      </svg>
+      <input type="text" placeholder="Поиск клиентов, сделок…" />
+    </div>
+
+    <div class="topbar-divider"></div>
+    <div class="topbar-date">02 июня 2026</div>
+  </header>
+
+  <!-- ─── CONTENT ────────────────────────────────────────────────────────── -->
+  <main id="content">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 1 — ДАШБОРД
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-dashboard" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Дашборд руководителя</h1>
+          <div class="page-subtitle">2 июня 2026 · обновлено только что</div>
+        </div>
+        <div id="df-wrap-dashboard"></div>
+      </div>
+
+      <!-- Attention block -->
+      <div class="attention-block">
+        <div class="attention-block-header">
+          <div class="pulse-dot"></div>
+          <div class="ab-title">Требует внимания сегодня</div>
+          <div class="ab-count">6 сигналов</div>
+        </div>
+        <div class="signal-list">
+
+          <div class="signal-item"
+               data-target="funnel"
+               data-opts='{}'>
+            <div class="signal-dot red"></div>
+            <div class="signal-text"><strong>5 новых заявок</strong> без ответа более 24 часов</div>
+            <div class="signal-tag">Воронка</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+          <div class="signal-item"
+               data-target="funnel"
+               data-opts='{}'>
+            <div class="signal-dot amber"></div>
+            <div class="signal-text"><strong>3 КП без реакции 5+ дней</strong> — Гиляровский, Кофемания, Мандарин</div>
+            <div class="signal-tag">КП</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+          <div class="signal-item"
+               data-target="deal"
+               data-opts='{"dealId":"d12"}'>
+            <div class="signal-dot red"></div>
+            <div class="signal-text urgent"><strong>Заказ Dodo Pizza — риск просрочки 2 дня</strong> · поставщик задержал ткань</div>
+            <div class="signal-tag">Производство</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+          <div class="signal-item"
+               data-target="deal"
+               data-opts='{"dealId":"d11"}'>
+            <div class="signal-dot red"></div>
+            <div class="signal-text urgent">Заказ <strong>White Rabbit Family готов</strong>, но нет финальной оплаты — отгрузка заблокирована</div>
+            <div class="signal-tag">Финансы</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+          <div class="signal-item"
+               data-target="funnel"
+               data-opts='{}'>
+            <div class="signal-dot amber"></div>
+            <div class="signal-text"><strong>4 задачи просрочены</strong> у менеджеров</div>
+            <div class="signal-tag">Задачи</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+          <div class="signal-item"
+               data-target="marketing"
+               data-opts='{}'>
+            <div class="signal-dot mute"></div>
+            <div class="signal-text">Канал <strong>Яндекс.Директ</strong>: высокий поток заявок, но конверсия в оплату только 36%</div>
+            <div class="signal-tag">Маркетинг</div>
+            <div class="signal-arrow">→</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- KPI tiles -->
+      <div class="kpi-grid" id="dash-kpi"></div>
+
+      <!-- Charts -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Выручка по месяцам</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-revenue"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Воронка (чел.)</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-funnel"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Источники заявок</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-source"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="dash-bottom">
+        <div>
+          <div class="section-header">
+            <span class="section-title">Заказы с риском срыва</span>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('production')">Всё производство →</button>
+          </div>
+          <div class="card" id="dash-risk-table"></div>
+        </div>
+        <div>
+          <div class="section-header mb-12">
+            <span class="section-title">Задачи сегодня</span>
+            <button class="btn btn-ghost" onclick="toast('В полной версии — просмотр всех задач','info')">Все →</button>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div style="padding:12px 16px;display:flex;flex-direction:column;gap:0">
+              <div class="task-item">
+                <div class="task-checkbox" onclick="this.style.background='var(--green)';this.style.borderColor='var(--green)'"></div>
+                <div class="task-text">Выставить финальный счёт White Rabbit Family</div>
+                <div class="task-due overdue">сегодня</div>
+              </div>
+              <div class="task-item">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Уточнить сроки ткани у ТекстильПро</div>
+                <div class="task-due overdue">сегодня</div>
+              </div>
+              <div class="task-item">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Позвонить Four Seasons — квалификация</div>
+                <div class="task-due overdue">вчера</div>
+              </div>
+              <div class="task-item">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Запросить макет вышивки у Тануки</div>
+                <div class="task-due overdue">вчера</div>
+              </div>
+              <div class="task-item">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Выставить счёт Marriott Moscow</div>
+                <div class="task-due">04.06</div>
+              </div>
+              <div class="task-item">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Отправить образцы Буше</div>
+                <div class="task-due">05.06</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 2 — ВОРОНКА ПРОДАЖ
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-funnel" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Воронка продаж</h1>
+          <div class="page-subtitle">12 активных сделок · обновлено 02.06.2026</div>
+        </div>
+        <div class="flex gap-8 items-center">
+          <div id="df-wrap-funnel"></div>
+          <button class="btn btn-primary" onclick="toast('Новая сделка создана','success','✓')">
+            + Новая сделка
+          </button>
+        </div>
+      </div>
+      <div id="funnel-stats" class="funnel-stats"></div>
+      <div id="funnel-board" class="kanban-board"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 3 — КАРТОЧКА СДЕЛКИ
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-deal" class="section">
+      <!-- Rendered dynamically by renderDeal() -->
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 4 — ПРОИЗВОДСТВО
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-production" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Производство</h1>
+          <div class="page-subtitle">3 заказа в работе · 2 блокера требуют внимания</div>
+        </div>
+        <div class="flex gap-8">
+          <div id="df-wrap-production"></div>
+          <button class="btn btn-secondary" onclick="toast('Отчёт о производстве за май готов к скачиванию','info','📊')">Отчёт</button>
+          <button class="btn btn-primary" onclick="toast('В полной версии — создание производственного задания','info')">+ ПЗ</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid production-header-grid" id="prod-kpi"></div>
+
+      <div class="section-header mb-16">
+        <span class="section-title">Производственная доска</span>
+      </div>
+      <div class="production-kanban" id="prod-board"></div>
+
+      <div id="prod-capacity"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 5 — ФИНАНСЫ
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-finance" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Финансы</h1>
+          <div class="page-subtitle">Состояние платежей · дебиторская задолженность · прогноз</div>
+        </div>
+        <div class="flex gap-8 items-center">
+          <div id="df-wrap-finance"></div>
+          <button class="btn btn-secondary" onclick="toast('Выгрузка в Excel готовится…','info','📊')">Экспорт</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid finance-kpi" id="fin-kpi"></div>
+
+      <div id="fin-blocked"></div>
+
+      <div class="charts-row" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+        <div class="chart-card">
+          <div class="chart-title">Поступления по месяцам</div>
+          <div class="chart-canvas-wrap" style="height:160px">
+            <canvas id="chart-finance"></canvas>
+          </div>
+        </div>
+        <div class="card" style="padding:18px 20px">
+          <div class="chart-title" style="margin-bottom:14px">Ожидаемые поступления</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div class="payment-row" style="padding:8px 0;border-bottom:1px solid var(--line-soft)">
+              <span class="payment-label">До 10 июня</span>
+              <span class="payment-value green">415 000 ₽</span>
+            </div>
+            <div class="payment-row" style="padding:8px 0;border-bottom:1px solid var(--line-soft)">
+              <span class="payment-label">До 20 июня</span>
+              <span class="payment-value amber">1 200 000 ₽</span>
+            </div>
+            <div class="payment-row" style="padding:8px 0">
+              <span class="payment-label">До конца июня</span>
+              <span class="payment-value" style="color:var(--mute)">660 000 ₽</span>
+            </div>
+            <div class="divider"></div>
+            <div class="payment-row" style="padding:0">
+              <span style="font-weight:700;font-size:12px">Итого июнь</span>
+              <span class="payment-value" style="font-size:20px">2 275 000 ₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header mb-12">
+        <span class="section-title">Статусы оплат по заказам</span>
+      </div>
+      <div class="card" id="fin-table"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 6 — МАРКЕТИНГ
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-marketing" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Маркетинг</h1>
+          <div class="page-subtitle">Эффективность каналов привлечения · путь лида до денег</div>
+        </div>
+        <div id="df-wrap-marketing"></div>
+      </div>
+
+      <div class="marketing-alert">
+        <span style="font-size:18px;flex-shrink:0">⚠</span>
+        <div>
+          <strong>Яндекс.Директ: много заявок — мало оплат</strong>
+          <p>94 лида, но только 8 оплат (36.4% конверсия). ROMI всего 10.8x против 30.2x у SEO. Рекомендуем сократить бюджет Директа на 30% и перераспределить в SEO/контент.</p>
+        </div>
+      </div>
+
+      <div class="charts-row" style="grid-template-columns:1fr 0.7fr;margin-bottom:20px">
+        <div class="chart-card">
+          <div class="chart-title">Лиды vs оплаты по каналам</div>
+          <div class="chart-canvas-wrap" style="height:180px">
+            <canvas id="chart-mkt-leads"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">ROMI по каналам</div>
+          <div class="chart-canvas-wrap" style="height:180px">
+            <canvas id="chart-mkt-romi"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header mb-12">
+        <span class="section-title">Эффективность каналов</span>
+        <button class="btn btn-ghost" onclick="toast('Детализация по кампаниям — в полной версии','info')">Детализация →</button>
+      </div>
+      <div class="card" id="mkt-table" style="overflow-x:auto"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SECTION 7 — КЛИЕНТЫ
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="sec-clients" class="section">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Клиенты</h1>
+          <div class="page-subtitle">10 клиентов · 8 активных · 2 лида</div>
+        </div>
+        <div class="flex gap-8 items-center">
+          <div id="df-wrap-clients"></div>
+          <button class="btn btn-primary" onclick="toast('Новый клиент создан','success','✓')">
+            + Клиент
+          </button>
+        </div>
+      </div>
+
+      <div class="client-grid">
+        <div class="client-list-panel">
+          <div class="client-list-search">
+            <input type="text" placeholder="Найти клиента…" oninput="filterClients(this.value)" />
+          </div>
+          <div id="client-list" style="overflow-y:auto;flex:1"></div>
+        </div>
+        <div class="client-detail-panel" id="client-detail"></div>
+      </div>
+    </section>
+
+  </main><!-- /content -->
+</div><!-- /app -->
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────────────── -->
+<div class="proto-footer">
+  Прототип интерфейса · KORRTO CRM-ERP · демо-версия
+</div>
+
+<!-- ─── TOAST CONTAINER ────────────────────────────────────────────────────── -->
+<div id="toast-container"></div>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────────────────────────── -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+
+<!-- Inline: client filter utility -->
+<script>
+function filterClients(q) {
+  const items = document.querySelectorAll('.client-list-item');
+  const lower = q.toLowerCase();
+  items.forEach(el => {
+    const name = el.querySelector('.cli-name')?.textContent.toLowerCase() || '';
+    const seg  = el.querySelector('.cli-seg')?.textContent.toLowerCase() || '';
+    el.style.display = (name.includes(lower) || seg.includes(lower)) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
